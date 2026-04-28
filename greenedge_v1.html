@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenEdge — Lawn Care</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --green-dark: #1e3d0f;
+            --green-mid: #3B6D11;
+            --green-light: #639922;
+            --green-pale: #EAF3DE;
+            --green-mist: #f4f9ee;
+            --cream: #fafaf7;
+            --charcoal: #1a1a18;
+            --gray: #6b7280;
+            --gray-light: #e8e8e5;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--charcoal);
+            overflow-x: hidden;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.2rem 2.5rem;
+            background: rgba(250, 250, 247, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .nav-logo-mark {
+            width: 36px;
+            height: 36px;
+            background: var(--green-mid);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-logo-mark svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .nav-brand {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.2rem;
+            color: var(--green-dark);
+            letter-spacing: -0.01em;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.2s;
+            letter-spacing: 0.02em;
+        }
+
+        .nav-links a:hover {
+            color: var(--green-mid);
+        }
+
+        .nav-cta {
+            background: var(--green-mid) !important;
+            color: #fff !important;
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            font-weight: 500 !important;
+            transition: background 0.2s !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--green-dark) !important;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            padding-top: 80px;
+            overflow: hidden;
+        }
+
+        .hero-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 5rem 3rem 5rem 5rem;
+            position: relative;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--green-mid);
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeUp 0.7s 0.1s forwards;
+        }
+
+        .hero-eyebrow-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--green-light);
+        }
+
+        h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(3rem, 5vw, 4.5rem);
+            line-height: 1.08;
+            letter-spacing: -0.02em;
+            color: var(--green-dark);
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeUp 0.7s 0.2s forwards;
+        }
+
+        h1 em {
+            font-style: italic;
+            color: var(--green-mid);
+        }
+
+        .hero-desc {
+            font-size: 1.05rem;
+            font-weight: 300;
+            color: var(--gray);
+            line-height: 1.7;
+            max-width: 420px;
+            margin-bottom: 2.5rem;
+            opacity: 0;
+            animation: fadeUp 0.7s 0.3s forwards;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            opacity: 0;
+            animation: fadeUp 0.7s 0.4s forwards;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--green-dark);
+            color: #fff;
+            padding: 0.85rem 1.8rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: background 0.2s, transform 0.15s;
+        }
+
+        .btn-primary:hover {
+            background: var(--green-mid);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            font-size: 0.9rem;
+            color: var(--gray);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.2s;
+        }
+
+        .btn-secondary:hover {
+            color: var(--green-mid);
+        }
+
+        .hero-phone-note {
+            margin-top: 2.5rem;
+            font-size: 0.8rem;
+            color: var(--gray);
+            opacity: 0;
+            animation: fadeUp 0.7s 0.5s forwards;
+        }
+
+        .hero-phone-note a {
+            color: var(--green-mid);
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        /* HERO RIGHT */
+        .hero-right {
+            background: var(--green-pale);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            opacity: 0;
+            animation: fadeIn 1s 0.3s forwards;
+        }
+
+        .hero-right::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 30% 40%, rgba(99, 153, 34, 0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 80%, rgba(59, 109, 17, 0.1) 0%, transparent 50%);
+        }
+
+        .hero-illustration {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .lawn-svg-wrap {
+            width: 340px;
+            max-width: 90%;
+        }
+
+        /* STATS BAR */
+        .stats-bar {
+            background: var(--green-dark);
+            padding: 2rem 5rem;
+            display: flex;
+            gap: 4rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .stat-num {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2rem;
+            color: #fff;
+        }
+
+        .stat-label {
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.55);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .stats-divider {
+            width: 1px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* SERVICES */
+        .services {
+            padding: 7rem 5rem;
+            background: var(--cream);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-label {
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--green-mid);
+            margin-bottom: 0.7rem;
+        }
+
+        h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(2rem, 3.5vw, 3rem);
+            letter-spacing: -0.02em;
+            color: var(--green-dark);
+            line-height: 1.1;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .service-card {
+            background: var(--green-mist);
+            border: 1px solid rgba(59, 109, 17, 0.12);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, rgba(99, 153, 34, 0.12), transparent 70%);
+            border-radius: 50%;
+            transform: translate(20px, 20px);
+        }
+
+        .service-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(30, 61, 15, 0.1);
+        }
+
+        .service-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--green-pale);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.2rem;
+        }
+
+        .service-icon svg {
+            width: 22px;
+            height: 22px;
+            stroke: var(--green-mid);
+        }
+
+        .service-name {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.3rem;
+            color: var(--green-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .service-desc {
+            font-size: 0.85rem;
+            color: var(--gray);
+            line-height: 1.65;
+            margin-bottom: 1.2rem;
+        }
+
+        .service-price {
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--green-mid);
+            background: var(--green-pale);
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        /* PRICING */
+        .pricing {
+            padding: 7rem 5rem;
+            background: var(--green-mist);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 3.5rem;
+        }
+
+        .pricing-card {
+            background: #fff;
+            border: 1px solid var(--gray-light);
+            border-radius: 16px;
+            padding: 2rem;
+            position: relative;
+            transition: transform 0.2s;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .pricing-card.featured {
+            background: var(--green-dark);
+            border-color: var(--green-dark);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--green-light);
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 4px 14px;
+            border-radius: 20px;
+        }
+
+        .pricing-tier {
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--gray);
+            margin-bottom: 1rem;
+        }
+
+        .pricing-card.featured .pricing-tier {
+            color: rgba(255, 255, 255, 0.55);
+        }
+
+        .pricing-amount {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2.8rem;
+            color: var(--green-dark);
+            line-height: 1;
+            margin-bottom: 0.3rem;
+        }
+
+        .pricing-card.featured .pricing-amount {
+            color: #fff;
+        }
+
+        .pricing-freq {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .pricing-card.featured .pricing-freq {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .pricing-features {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .pricing-features li {
+            font-size: 0.85rem;
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pricing-card.featured .pricing-features li {
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .pricing-features li::before {
+            content: '';
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--green-pale);
+            flex-shrink: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 14 14' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3 7l2.5 2.5L11 4' stroke='%233B6D11' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+        }
+
+        .pricing-card.featured .pricing-features li::before {
+            background-color: rgba(255, 255, 255, 0.15);
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 14 14' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3 7l2.5 2.5L11 4' stroke='%23fff' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+        }
+
+        .pricing-btn {
+            display: block;
+            text-align: center;
+            padding: 0.75rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-decoration: none;
+            border: 1.5px solid var(--green-mid);
+            color: var(--green-mid);
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .pricing-btn:hover {
+            background: var(--green-mid);
+            color: #fff;
+        }
+
+        .pricing-card.featured .pricing-btn {
+            background: #fff;
+            color: var(--green-dark);
+            border-color: #fff;
+        }
+
+        .pricing-card.featured .pricing-btn:hover {
+            background: var(--green-pale);
+        }
+
+        /* HOW IT WORKS */
+        .how {
+            padding: 7rem 5rem;
+            background: var(--cream);
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 3.5rem;
+            position: relative;
+        }
+
+        .steps::before {
+            content: '';
+            position: absolute;
+            top: 24px;
+            left: 10%;
+            width: 80%;
+            height: 1px;
+            background: var(--gray-light);
+            z-index: 0;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-num {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--green-pale);
+            border: 2px solid var(--green-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.2rem;
+            color: var(--green-dark);
+            margin: 0 auto 1.2rem;
+            position: relative;
+            z-index: 1;
+            background: var(--cream);
+        }
+
+        .step-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.1rem;
+            color: var(--green-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .step-desc {
+            font-size: 0.82rem;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        /* CTA */
+        .cta-section {
+            padding: 7rem 5rem;
+            background: var(--green-dark);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(99, 153, 34, 0.2) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 30%, rgba(30, 61, 15, 0.5) 0%, transparent 50%);
+        }
+
+        .cta-inner {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-label {
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--green-light);
+            margin-bottom: 1rem;
+        }
+
+        .cta-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            color: #fff;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .cta-sub {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.55);
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+        }
+
+        .cta-phone {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2.5rem;
+            color: #fff;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: opacity 0.2s;
+        }
+
+        .cta-phone:hover {
+            opacity: 0.8;
+        }
+
+        .cta-hint {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.35);
+        }
+
+        /* FOOTER */
+        footer {
+            background: #111;
+            padding: 2rem 5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-logo {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .footer-copy {
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.25);
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-right {
+                min-height: 300px;
+            }
+
+            .hero-left {
+                padding: 3rem 2rem;
+            }
+
+            .services,
+            .pricing,
+            .how,
+            .cta-section {
+                padding: 4rem 2rem;
+            }
+
+            .services-grid,
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .steps {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .steps::before {
+                display: none;
+            }
+
+            .stats-bar {
+                padding: 2rem;
+                gap: 2rem;
+            }
+
+            nav {
+                padding: 1rem 1.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            footer {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <a href="#" class="nav-logo">
+            <div class="nav-logo-mark">
+                <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2 16 Q6 6 12 9 Q9 4 17 2" stroke="white" stroke-width="2" stroke-linecap="round"
+                        fill="none" />
+                    <path d="M2 16 L18 16" stroke="white" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+            </div>
+            <span class="nav-brand">GreenEdge</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#how">How it works</a></li>
+            <li><a href="#contact" class="nav-cta">Get a quote</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-left">
+            <div class="hero-eyebrow">
+                <div class="hero-eyebrow-dot"></div>
+                Montgomery, NJ · Available now
+            </div>
+            <h1>Great lawn care. <em>Low price.</em></h1>
+            <p class="hero-desc">We're two local guys offering honest, affordable lawn mowing and comprehensive lawn
+                care in
+                Montgomery, NJ. No contracts, no upsells — just a beautiful yard at a price that actually makes sense.
+            </p>
+            <div class="hero-actions">
+                <a href="tel:6098732481" class="btn-primary">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path
+                            d="M3 1h2.5l1 3L5 5.5c.9 1.8 2.2 3.1 3.5 4l2-1.5 3 1V11.5c0 1-.8 1.5-1.5 1.5C5.5 13 3 8 3 3c0-.7.5-1.5 0-2z"
+                            stroke="white" stroke-width="1.2" fill="none" />
+                    </svg>
+                    Call us now
+                </a>
+                <a href="#services" class="btn-secondary">
+                    See our services
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                        <path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+                    </svg>
+                </a>
+            </div>
+            <p class="hero-phone-note">Or text us at <a href="sms:6098732481">(609) 873-2481</a> — we reply fast.</p>
+        </div>
+
+        <div class="hero-right">
+            <div class="hero-illustration">
+                <div class="lawn-svg-wrap">
+                    <svg viewBox="0 0 340 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Lawn stripes -->
+                        <rect x="20" y="80" width="300" height="180" rx="8" fill="#C0DD97" opacity="0.4" />
+                        <rect x="20" y="80" width="50" height="180" fill="#97C459" opacity="0.3" />
+                        <rect x="120" y="80" width="50" height="180" fill="#97C459" opacity="0.3" />
+                        <rect x="220" y="80" width="50" height="180" fill="#97C459" opacity="0.3" />
+
+                        <!-- Mower body -->
+                        <rect x="110" y="150" width="120" height="60" rx="10" fill="#27500A" />
+                        <rect x="120" y="160" width="100" height="40" rx="6" fill="#3B6D11" />
+
+                        <!-- Wheels -->
+                        <circle cx="130" cy="218" r="16" fill="#1e3d0f" />
+                        <circle cx="130" cy="218" r="8" fill="#333" />
+                        <circle cx="210" cy="218" r="16" fill="#1e3d0f" />
+                        <circle cx="210" cy="218" r="8" fill="#333" />
+
+                        <!-- Handle -->
+                        <path d="M200 155 Q230 120 250 110" stroke="#1e3d0f" stroke-width="6" stroke-linecap="round"
+                            fill="none" />
+                        <rect x="246" y="105" width="20" height="8" rx="4" fill="#27500A" />
+
+                        <!-- Blade line -->
+                        <line x1="100" y1="210" x2="240" y2="210" stroke="#97C459" stroke-width="2"
+                            stroke-dasharray="6 3" opacity="0.6" />
+
+                        <!-- Grass blades being cut -->
+                        <path d="M60 200 Q62 180 65 170 Q68 180 70 200" fill="#639922" opacity="0.7" />
+                        <path d="M75 200 Q77 175 80 165 Q83 175 85 200" fill="#97C459" opacity="0.6" />
+                        <path d="M90 200 Q92 185 95 175 Q98 185 100 200" fill="#639922" opacity="0.5" />
+
+                        <!-- Cut grass particles -->
+                        <ellipse cx="108" cy="208" rx="4" ry="2" fill="#97C459" opacity="0.5"
+                            transform="rotate(-20 108 208)" />
+                        <ellipse cx="115" cy="212" rx="3" ry="1.5" fill="#C0DD97" opacity="0.5"
+                            transform="rotate(10 115 212)" />
+                        <ellipse cx="105" cy="215" rx="3" ry="1.5" fill="#639922" opacity="0.4"
+                            transform="rotate(-10 105 215)" />
+
+                        <!-- Sun/shine accent -->
+                        <circle cx="290" cy="50" r="30" fill="#EAF3DE" opacity="0.5" />
+                        <circle cx="290" cy="50" r="18" fill="#C0DD97" opacity="0.6" />
+
+                        <!-- Edge line (cut boundary) -->
+                        <line x1="20" y1="260" x2="320" y2="260" stroke="#27500A" stroke-width="3"
+                            stroke-linecap="round" opacity="0.5" />
+
+                        <!-- Stars/sparkles -->
+                        <path d="M50 60 L52 52 L54 60 L62 62 L54 64 L52 72 L50 64 L42 62Z" fill="#97C459"
+                            opacity="0.4" />
+                        <path d="M270 130 L271 126 L272 130 L276 131 L272 132 L271 136 L270 132 L266 131Z"
+                            fill="#639922" opacity="0.5" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS BAR -->
+    <div class="stats-bar">
+        <div class="stat">
+            <div class="stat-num">$35+</div>
+            <div class="stat-label">Starting price</div>
+        </div>
+        <div class="stats-divider"></div>
+        <div class="stat">
+            <div class="stat-num">No contracts</div>
+            <div class="stat-label">Pay per visit</div>
+        </div>
+        <div class="stats-divider"></div>
+        <div class="stat">
+            <div class="stat-num">Same day</div>
+            <div class="stat-label">Response time</div>
+        </div>
+        <div class="stats-divider"></div>
+        <div class="stat">
+            <div class="stat-num">Montgomery</div>
+            <div class="stat-label">NJ locals</div>
+        </div>
+    </div>
+
+    <!-- SERVICES -->
+    <section class="services" id="services">
+        <div class="section-header">
+            <div>
+                <div class="section-label">What we do</div>
+                <h2>Services we offer</h2>
+            </div>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg viewBox="0 0 22 22" fill="none">
+                        <path d="M3 19 Q8 8 14 11 Q11 5 20 3" stroke-width="1.8" stroke-linecap="round" />
+                        <path d="M3 19 L19 19" stroke-width="1.8" stroke-linecap="round" />
+                    </svg>
+                </div>
+                <div class="service-name">Lawn mowing</div>
+                <p class="service-desc">A clean, even cut at a price your neighbors will be jealous of. We keep it
+                    simple and
+                    get the job done right.</p>
+                <span class="service-price">from $35</span>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg viewBox="0 0 22 22" fill="none">
+                        <path d="M4 18 L18 4" stroke-width="1.8" stroke-linecap="round" />
+                        <path d="M18 4 L18 10 M18 4 L12 4" stroke-width="1.8" stroke-linecap="round" />
+                        <path d="M4 18 L8 14" stroke-width="1.8" stroke-linecap="round" />
+                    </svg>
+                </div>
+                <div class="service-name">Edging</div>
+                <p class="service-desc">Crisp, defined edges along your sidewalks, driveway, and garden beds — the
+                    detail that
+                    makes all the difference.</p>
+                <span class="service-price">Included with mow</span>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg viewBox="0 0 22 22" fill="none">
+                        <path d="M11 3 Q8 8 5 10 Q8 9 11 12 Q14 9 17 10 Q14 8 11 3Z" stroke-width="1.5"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M11 12 L11 19" stroke-width="1.8" stroke-linecap="round" />
+                        <path d="M7 19 L15 19" stroke-width="1.8" stroke-linecap="round" />
+                    </svg>
+                </div>
+                <div class="service-name">Cleanup</div>
+                <p class="service-desc">We blow off all clippings from your driveway, walkway, and patio so your whole
+                    property
+                    looks clean when we leave.</p>
+                <span class="service-price">from $20</span>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg viewBox="0 0 22 22" fill="none">
+                        <path d="M7 18 L15 18" stroke-width="1.8" stroke-linecap="round" />
+                        <path d="M11 18 L11 7" stroke-width="1.8" stroke-linecap="round" />
+                        <path d="M11 12 C8 12 6 9 6 6" stroke-width="1.8" stroke-linecap="round" />
+                        <path d="M11 9 C14 9 16 6 16 3" stroke-width="1.8" stroke-linecap="round" />
+                    </svg>
+                </div>
+                <div class="service-name">Weed Control</div>
+                <p class="service-desc">We safely remove and prevent weeds from taking over your lawn and garden beds,
+                    letting
+                    your grass thrive.</p>
+                <span class="service-price">Custom quote</span>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg viewBox="0 0 22 22" fill="none">
+                        <path d="M4 19 L18 19" stroke-width="1.8" stroke-linecap="round" />
+                        <path d="M7 19 L7 13 M11 19 L11 10 M15 19 L15 14" stroke-width="1.8" stroke-linecap="round" />
+                        <path d="M11 4 L11.01 4 M14 7 L14.01 7 M8 6 L8.01 6" stroke-width="2.5"
+                            stroke-linecap="round" />
+                    </svg>
+                </div>
+                <div class="service-name">Planting Grass</div>
+                <p class="service-desc">From patching bare spots to full overseeding, we help you grow a thick, healthy,
+                    and
+                    resilient lawn.</p>
+                <span class="service-price">Custom quote</span>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg viewBox="0 0 22 22" fill="none">
+                        <path d="M6 9 L16 9 L18 20 L4 20 Z" stroke-width="1.8" stroke-linejoin="round" />
+                        <path d="M9 9 L9 5 C9 3 13 3 13 5 L13 9" stroke-width="1.8" stroke-linecap="round" />
+                        <path d="M11 13 L11 16 M9.5 14.5 L12.5 14.5" stroke-width="1.8" stroke-linecap="round" />
+                    </svg>
+                </div>
+                <div class="service-name">Fertilization</div>
+                <p class="service-desc">Seasonal nutrient boosts to strengthen roots, improve color, and protect your
+                    grass
+                    against harsh weather.</p>
+                <span class="service-price">Custom quote</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="pricing" id="pricing">
+        <div class="section-label">Transparent pricing</div>
+        <h2>Prices your neighbors<br>wish they knew about.</h2>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <div class="pricing-tier">Small yard</div>
+                <div class="pricing-amount">$35</div>
+                <div class="pricing-freq">under 5,000 sq ft</div>
+                <ul class="pricing-features">
+                    <li>Full mow</li>
+                    <li>Edging included</li>
+                    <li>Clipping cleanup</li>
+                </ul>
+                <a href="tel:6098732481" class="pricing-btn">Book now</a>
+            </div>
+            <div class="pricing-card featured">
+                <div class="pricing-badge">Most popular</div>
+                <div class="pricing-tier">Medium yard</div>
+                <div class="pricing-amount">$55</div>
+                <div class="pricing-freq">5,000–10,000 sq ft</div>
+                <ul class="pricing-features">
+                    <li>Full mow</li>
+                    <li>Edging included</li>
+                    <li>Clipping cleanup</li>
+                    <li>Trim around obstacles</li>
+                </ul>
+                <a href="tel:6098732481" class="pricing-btn">Book now</a>
+            </div>
+            <div class="pricing-card">
+                <div class="pricing-tier">Large yard</div>
+                <div class="pricing-amount">$80</div>
+                <div class="pricing-freq">10,000–15,000 sq ft</div>
+                <ul class="pricing-features">
+                    <li>Full mow</li>
+                    <li>Edging included</li>
+                    <li>Clipping cleanup</li>
+                    <li>Trim around obstacles</li>
+                    <li>Extra detail pass</li>
+                </ul>
+                <a href="tel:6098732481" class="pricing-btn">Book now</a>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 3rem;">
+            <p style="color: var(--gray); font-size: 0.95rem;">Looking for weed control, fertilizing, or planting? <a
+                    href="tel:6098732481"
+                    style="color: var(--green-mid); font-weight: 500; text-decoration: none;">Contact us for
+                    a custom quote</a>.</p>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how" id="how">
+        <div class="section-label">The process</div>
+        <h2>How it works</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">1</div>
+                <div class="step-title">Reach out</div>
+                <p class="step-desc">Call or text us. We'll ask a couple quick questions about your yard.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <div class="step-title">Get a quote</div>
+                <p class="step-desc">We give you a fair price upfront — no surprises, no hidden fees.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <div class="step-title">We show up</div>
+                <p class="step-desc">Our crew arrives on time and gets straight to work.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">4</div>
+                <div class="step-title">You pay easy</div>
+                <p class="step-desc">Venmo, Cash App, or cash — whatever works for you.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section" id="contact">
+        <div class="cta-inner">
+            <div class="cta-label">Montgomery's most affordable lawn crew</div>
+            <h2 class="cta-title">Stop overpaying.<br>We've got you covered.</h2>
+            <p class="cta-sub">Local, affordable, and reliable. Text or call — we respond same day.</p>
+            <a href="tel:6098732481" class="cta-phone">(609) 873-2481</a>
+            <p class="cta-hint">Montgomery, NJ · No contracts · Venmo & Cash App accepted</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-logo">GreenEdge</div>
+        <div class="footer-copy">© 2025 GreenEdge. Montgomery, NJ lawn care.</div>
+    </footer>
+
+</body>
+
+</html>
